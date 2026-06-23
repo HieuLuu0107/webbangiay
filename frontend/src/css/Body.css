@@ -1,0 +1,203 @@
+.trending {
+    width: 90%;
+    margin: 0 auto;
+    margin-bottom: 30px;
+}
+
+.buttonimg {
+    display: flex;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.buttonimg h1 {
+    margin-right: auto;
+}
+
+.buttonimg li {
+    cursor: pointer;
+}
+
+
+
+.buttonimg li {
+    display: block;
+    background-color: aliceblue;
+    height: 65px;
+    width: 65px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 73px;
+    font-size: 30px;
+}
+
+
+
+.sliders {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+}
+
+.sliders {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+}
+
+/* Ảnh đồng đều */
+.sliders img {
+    flex: 0 0 calc((100% - 30px) / 3);
+    width: 500px;
+    /* fix chiều ngang */
+    height: 600px;
+    /* fix chiều cao */
+    object-fit: cover;
+    /* quan trọng nhất */
+    border-radius: 12px;
+
+    /* không bị co lại */
+    transition: 0.3s;
+}
+
+/* hover đẹp hơn */
+.sliders img:hover {
+    transform: scale(1.05);
+}
+
+.sliders img:first-child {
+    margin-left: 0px;
+}
+
+.custom-scroll {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    cursor: pointer;
+
+}
+
+.trend-card {
+    p :nth-child(1) {
+        border: 1;
+    }
+
+    img {
+        margin-bottom: 20px;
+    }
+}
+
+.sliders a {
+    flex: 0 0 calc((100% - 30px) / 3);
+    width: 500px;
+    /* fix chiều ngang */
+    height: 600px;
+    /* fix chiều cao */
+    object-fit: cover;
+    /* quan trọng nhất */
+    border-radius: 12px;
+
+    /* không bị co lại */
+    transition: 0.3s;
+}
+
+.product-card1 {
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.product-card1:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.product-card1 img {
+
+    width: 100%;
+
+    height: 500px;
+
+    object-fit: cover;
+    margin-bottom: 20px;
+    background: #f5f5f5;
+
+}
+
+.product-card1 p:nth-child(3) {
+
+    color: rgb(142, 142, 142);
+
+    margin: 8px 0;
+
+}
+
+.product-card1>span {
+
+    font-weight: bold;
+    font-size: 17px;
+    color: #2d2d2d;
+
+}
+
+.product-link1 {
+
+    text-decoration: none;
+
+    color: inherit;
+
+    display: block;
+
+}
+
+.sort-box1 {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+
+    p {
+        padding-top: 12px;
+        padding-left: 10px;
+    }
+}
+
+.sort-box select {
+    width: 100px;
+    height: 45px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 15px;
+    cursor: pointer;
+
+}
+
+.price-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.product-card1 .price-box .old-price {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.product-card1 .new-price {
+    color: red;
+    font-weight: bold;
+}
+
+.giamgia1 {
+    color: green;
+}

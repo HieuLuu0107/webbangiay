@@ -1,0 +1,154 @@
+.products-header-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.products-header-admin button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* TABLE */
+
+.products-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.products-table thead {
+    background: #f7f8fa;
+}
+
+
+
+.products-table th,
+.products-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.products-table img {
+
+    width: 70px;
+
+    height: 70px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+}
+
+.products-table td button {
+
+    margin-right: 10px;
+
+    padding: 8px 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+.add-product-btn {
+
+    background: black;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+}
+
+.products-tools {
+
+    display: flex;
+
+    gap: 20px;
+
+
+
+}
+
+.products-tools input {
+
+    width: 300px;
+
+    height: 45px;
+
+    padding: 0 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+}
+
+.products-tools select {
+
+    width: 180px;
+
+    height: 45px;
+
+    padding: 0 10px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+}
+
+.in-stock {
+
+    background: #d4f8d4;
+
+    color: green;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+.out-stock {
+
+    background: #ffd6d6;
+
+    color: red;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}

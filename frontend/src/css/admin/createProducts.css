@@ -1,0 +1,359 @@
+.create-product-form {
+
+    width: 90%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.create-product-form input,
+.create-product-form textarea {
+
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+}
+
+.create-product-form textarea {
+
+    min-height: 140px;
+
+    resize: none;
+
+}
+
+.create-product-form button {
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.error-message {
+
+    color: red;
+
+    font-weight: bold;
+
+}
+
+.create-product-form select {
+    width: 330px;
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+}
+
+.top1 {
+    width: 100%;
+
+    input {
+        width: 100%;
+    }
+
+    li {
+        display: block;
+    }
+
+    select {
+        width: 100%;
+    }
+}
+
+.ahihi {
+
+    width: 100%;
+
+    textarea {
+        width: 100%;
+    }
+
+    li {
+        display: block;
+    }
+
+    input {
+
+        width: 680px;
+        padding: 0px;
+        font-size: 20px;
+        border-radius: 0;
+    }
+}
+
+.aaa {
+    width: 680px;
+    display: flex;
+    position: relative;
+
+    button {
+        width: 100px;
+        background: rgb(54, 54, 191);
+        position: absolute;
+        right: 0;
+        color: white;
+    }
+
+    .cancel {
+        position: absolute;
+        right: 120px;
+        background: gray;
+        height: 40px;
+        color: white;
+        text-align: center;
+        line-height: 40px;
+        border-radius: 10px;
+        text-decoration: none;
+        width: 100px;
+    }
+}
+
+.sizes-container {
+
+    margin-top: 10px;
+
+}
+
+.sizes-list {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    gap: 15px;
+}
+
+.size-btn {
+
+    width: 55px;
+
+    height: 55px;
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+
+}
+
+.size-btn:hover {
+
+    border-color: black;
+
+}
+
+.size-btn.active {
+    height: 40px;
+
+    background: black;
+
+    color: white;
+
+    border-color: black;
+
+}
+
+.family-input {
+    display: flex;
+    align-items: center;
+}
+
+.family-prefix {
+    height: 45px;
+    padding: 0 16px;
+    background: #f3f3f3;
+    border: 1px solid #ddd;
+    border-right: none;
+    display: flex;
+    align-items: center;
+    border-radius: 10px 0 0 10px;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.family-input input {
+    border-radius: 0 10px 10px 0;
+}
+
+.si .size-stock-item {
+    display: flex;
+    align-items: center;
+
+    height: 40px;
+}
+
+.size-stock-item input {
+    width: 120px;
+    height: 40px;
+    text-align: center;
+    padding: 0;
+}
+
+.haionhaptien {
+    display: flex;
+
+    input {}
+
+}
+
+.preview-image {
+
+    width: 120px;
+
+    height: 120px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+}
+
+.detail-preview {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+.admin-content {
+    margin-bottom: 100px;
+}
+
+.chung1hang {
+    display: flex;
+    width: 100%
+}
+
+.topten {
+    width: calc(100% /3);
+
+    li {
+        display: block;
+    }
+
+    input {
+        width: 95%;
+    }
+}
+
+.product-colors {
+    position: relative;
+}
+
+.color-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.selected-colors {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.selected-color-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ddd;
+}
+
+.color-popup {
+    position: absolute;
+    top: 60px;
+    left: 0;
+
+    width: 280px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+
+    z-index: 999;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.popup-color {
+    display: flex;
+    flex-direction: column;
+    width: 60px;
+    align-items: center;
+    margin: 0 auto;
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+.popup-color img {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    transition: 0.2s;
+}
+
+.popup-color:hover img {
+    transform: scale(1.08);
+}
+
+.popup-color.active img {
+    border: 3px solid #111;
+}
+
+.color-name {
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    max-width: 70px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}

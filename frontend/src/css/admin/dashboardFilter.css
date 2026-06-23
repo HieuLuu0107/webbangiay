@@ -1,0 +1,12 @@
+.dashboard-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dashboard-filter select,
+.dashboard-filter input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}

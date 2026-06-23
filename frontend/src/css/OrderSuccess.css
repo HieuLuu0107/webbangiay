@@ -1,0 +1,39 @@
+.success-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.success-box {
+    width: 500px;
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.success-box h1 {
+    margin-bottom: 20px;
+    font-size: 36px;
+}
+
+.success-box p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.success-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 220px;
+    height: 50px;
+    background: black;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}

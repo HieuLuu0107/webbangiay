@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid black;
+  color: rgb(0, 0, 0);
+  display: flex;
+
+  padding-top: 60px;
+  max-width: 90%;
+  margin: 0px auto;
+  margin-top: 200px;
+  margin-bottom: 150px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-right: 200px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  color: #3e3e3e;
+  text-decoration: none;
+}
