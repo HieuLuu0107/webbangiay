@@ -48,8 +48,8 @@ function AdminReviews() {
       review.product?.name?.toLowerCase().includes(search.toLowerCase()) ||
       `${review.user?.firstName || ""} ${review.user?.lastName || ""}`
         .toLowerCase()
-        .includes(search.toLowerCase());
-
+        .includes(search.toLowerCase()) ||
+      review.orderId?.orderCode?.toLowerCase().includes(search.toLowerCase());
     return matchRating && matchSearch;
   });
   const replyReview = async (id) => {
@@ -60,11 +60,12 @@ function AdminReviews() {
           reply: replyText,
         },
       );
-
+      console.log(res.data);
       setReviews((prev) =>
-        prev.map((item) => (item._id === id ? res.data : item)),
+        prev.map((item) =>
+          item._id === id ? { ...item, adminReply: replyText } : item,
+        ),
       );
-
       setReplyText("");
       setOpenReply(null);
 
@@ -131,20 +132,6 @@ function AdminReviews() {
                   marginBottom: "20px",
                 }}
               />
-
-              <div className="review-stats">
-                <div>Tổng đánh giá: {reviews.length}</div>
-
-                <div>
-                  5⭐:
-                  {reviews.filter((r) => r.rating === 5).length}
-                </div>
-
-                <div>
-                  1⭐:
-                  {reviews.filter((r) => r.rating === 1).length}
-                </div>
-              </div>
             </div>
 
             <div className="banglondulieureview1">
@@ -231,6 +218,11 @@ function AdminReviews() {
                               ))}
                             </div>
                           )}
+                          {review.adminReply && (
+                            <div style={{ marginTop: "8px", color: "green" }}>
+                              <b>Phản hồi admin:</b> {review.adminReply}
+                            </div>
+                          )}
                         </td>
 
                         <td>
@@ -270,11 +262,13 @@ function AdminReviews() {
 
                             <button
                               className="eye-btn"
-                              onClick={() =>
+                              onClick={() => {
                                 setOpenReply(
                                   openReply === review._id ? null : review._id,
-                                )
-                              }
+                                );
+
+                                setReplyText(review.adminReply || "");
+                              }}
                             >
                               <MdOutlineQuestionAnswer />
                             </button>
@@ -294,7 +288,7 @@ function AdminReviews() {
 
                               <div className="reply-actions">
                                 <button onClick={() => replyReview(review._id)}>
-                                  Gửi
+                                  {review.adminReply ? "Sửa" : "Gửi"}
                                 </button>
 
                                 <button

@@ -61,7 +61,7 @@ function Orders() {
         ?.toLowerCase()
         .includes(search.toLowerCase()) ||
       order.shippingAddress?.phone?.includes(search) ||
-      order._id?.slice(-6).includes(search);
+      order.orderCode?.toLowerCase().includes(search.toLowerCase());
 
     return matchStatus && matchSearch;
   });

@@ -25,12 +25,9 @@ function Dashboard() {
   const [orders, setOrders] = useState([]);
   const [users, setUsers] = useState([]);
   const [incomeView, setIncomeView] = useState("month");
-  const filteredUsers = users;
+
   const [userView, setUserView] = useState("month");
-  const filteredOrders = orders;
-  const totalRevenue = filteredOrders
-    .filter((o) => o.status === "Hoàn thành")
-    .reduce((sum, order) => sum + order.totalPrice, 0);
+
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [bestSellingView, setBestSellingView] = useState("month");
@@ -254,6 +251,75 @@ function Dashboard() {
     .filter((o) => o.status === "Hoàn thành")
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
     .slice(0, 5);
+  const calculateGrowth = (current, previous) => {
+    if (previous === 0) {
+      return current > 0 ? 100 : 0;
+    }
+
+    return (((current - previous) / previous) * 100).toFixed(1);
+  };
+  const now = new Date();
+
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+
+  const previousMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+
+  const previousYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+  const currentMonthUsers = users.filter((u) => {
+    const d = new Date(u.createdAt);
+
+    return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+  }).length;
+
+  const previousMonthUsers = users.filter((u) => {
+    const d = new Date(u.createdAt);
+
+    return d.getMonth() === previousMonth && d.getFullYear() === previousYear;
+  }).length;
+
+  const userGrowth = calculateGrowth(currentMonthUsers, previousMonthUsers);
+  const currentMonthOrders = orders.filter((o) => {
+    const d = new Date(o.createdAt);
+
+    return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+  }).length;
+
+  const previousMonthOrders = orders.filter((o) => {
+    const d = new Date(o.createdAt);
+
+    return d.getMonth() === previousMonth && d.getFullYear() === previousYear;
+  }).length;
+
+  const orderGrowth = calculateGrowth(currentMonthOrders, previousMonthOrders);
+  const currentMonthRevenue = orders
+    .filter((o) => {
+      const d = new Date(o.createdAt);
+
+      return (
+        d.getMonth() === currentMonth &&
+        d.getFullYear() === currentYear &&
+        o.status === "Hoàn thành"
+      );
+    })
+    .reduce((sum, o) => sum + o.totalPrice, 0);
+
+  const previousMonthRevenue = orders
+    .filter((o) => {
+      const d = new Date(o.createdAt);
+
+      return (
+        d.getMonth() === previousMonth &&
+        d.getFullYear() === previousYear &&
+        o.status === "Hoàn thành"
+      );
+    })
+    .reduce((sum, o) => sum + o.totalPrice, 0);
+
+  const revenueGrowth = calculateGrowth(
+    currentMonthRevenue,
+    previousMonthRevenue,
+  );
   return (
     <div className="admin-layout">
       <AdminSidebar />
@@ -267,9 +333,21 @@ function Dashboard() {
               <div className="hinh1">
                 <FaRegUser />
               </div>
+
               <div>
-                <h3>Khách hàng</h3>
-                <h1>{filteredUsers.length}</h1>
+                <h3>Người dùng mới</h3>
+
+                <h1>{currentMonthUsers}</h1>
+
+                <p
+                  style={{
+                    color: userGrowth >= 0 ? "green" : "red",
+                    fontSize: 24,
+                  }}
+                >
+                  {userGrowth >= 0 ? "▲" : "▼"} {Math.abs(userGrowth)}% (30
+                  ngày)
+                </p>
               </div>
             </div>
 
@@ -277,9 +355,20 @@ function Dashboard() {
               <div className="hinh1">
                 <LuShoppingCart />
               </div>
+
               <div>
-                <h3>Đơn hàng</h3>
-                <h1>{filteredOrders.length}</h1>
+                <h3>Đơn hàng mới</h3>
+
+                <h1>{currentMonthOrders}</h1>
+
+                <p
+                  style={{
+                    color: orderGrowth >= 0 ? "green" : "red",
+                    fontSize: 24,
+                  }}
+                >
+                  {orderGrowth >= 0 ? "▲" : "▼"} {Math.abs(orderGrowth)}%
+                </p>
               </div>
             </div>
 
@@ -287,9 +376,21 @@ function Dashboard() {
               <div className="hinh1">
                 <FaRegMoneyBillAlt />
               </div>
+
               <div>
-                <h3>Doanh thu</h3>
-                <h1>{totalRevenue.toLocaleString("vi-VN")} vnđ</h1>
+                <h3>Tổng doanh thu</h3>
+
+                <h1>{currentMonthRevenue.toLocaleString("vi-VN")} VNĐ</h1>
+
+                <p
+                  style={{
+                    color: revenueGrowth >= 0 ? "green" : "red",
+                    fontSize: 24,
+                  }}
+                >
+                  {revenueGrowth >= 0 ? "▲" : "▼"} {Math.abs(revenueGrowth)}%
+                  thu nhập
+                </p>
               </div>
             </div>
           </div>
