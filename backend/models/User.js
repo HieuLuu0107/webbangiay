@@ -32,24 +32,24 @@ const userSchema = mongoose.Schema(
       default: "",
     },
 
-    address: {
-      province: {
-        type: String,
-        default: "",
+    address: [
+      {
+        _id: {
+          type: mongoose.Schema.Types.ObjectId,
+          default: () => new mongoose.Types.ObjectId(),
+        },
+
+        detail: String,
+        ward: String,
+        province: String,
+        name: String,
+        phone: String,
+        isDefault: {
+          type: Boolean,
+          default: false,
+        },
       },
-      district: {
-        type: String,
-        default: "",
-      },
-      ward: {
-        type: String,
-        default: "",
-      },
-      detail: {
-        type: String,
-        default: "",
-      },
-    },
+    ],
 
     avatar: {
       type: String,

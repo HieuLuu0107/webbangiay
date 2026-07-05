@@ -3,6 +3,8 @@
     grid-template-columns: 2fr 1fr;
     gap: 30px;
     padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .checkout-left,
@@ -16,7 +18,7 @@
 .checkout-left {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
 }
 
 .checkout-left input,
@@ -121,9 +123,7 @@
     padding: 10px;
 }
 
-.user-info1 p:nth-child(2) {
-    padding-top: 20px;
-}
+
 
 .checkout-price-box {
     display: flex;
@@ -233,6 +233,7 @@
 }
 
 .form-group1 {
+
     position: relative;
     background: white;
     cursor: pointer;
@@ -252,8 +253,8 @@
     }
 
     input {
-        width: 220px;
-        height: 50px;
+        width: 200px;
+        height: 40px;
         padding: 10px 12px 0;
         border: 1px solid #ddd;
 
@@ -282,46 +283,49 @@
     }
 
     input {
-        width: 485px;
-        height: 50px;
-        padding: 10px 12px 0;
+        width: 447px;
+        height: 40px;
+        padding: 0px 0px 0px 12px;
         border: 1px solid #ddd;
         margin: 0 auto;
         font-size: 14px;
         outline: none;
-        margin-left: 28px;
+        margin-left: 16px;
+
     }
 }
 
 .address-dropdown1 {
     position: absolute;
-    top: 199px;
-    left: 38px;
-
+    top: 278px;
+    width: 445px;
+    right: 623px;
     margin-left: auto;
     background: white;
     border: 1px solid #ddd;
     border-radius: 4px;
-    z-index: 999;
+    z-index: 1001;
 }
 
 .address-tabs1 {
     display: flex;
     border-bottom: 1px solid #eee;
-    width: 483px;
+    width: 445px;
 }
 
 .tab.active1 {
     color: #ee4d2d;
     border-bottom: 2px solid #ee4d2d;
-    width: 161px;
+    width: 50%;
+    text-align: center;
 }
 
 .tab1 {
     padding: 12px 16px;
     cursor: pointer;
     color: #777;
-    width: 161px;
+    width: 50%;
+    text-align: center;
 }
 
 .dropdown-list1 {
@@ -334,12 +338,14 @@
     position: relative;
     border: 1px solid #ddd;
     background: white;
-    padding: 16px;
+    padding: 12px;
     cursor: pointer;
     justify-content: flex-end;
     margin: 0 auto;
-    width: 90%;
+    width: 445px;
     margin-bottom: 20px;
+    height: 40px;
+
 }
 
 .address-field1 label {
@@ -381,13 +387,55 @@
 .checkout-address {
     display: flex;
     padding: 0px 10px 10px 10px;
-
-    p {
-        padding-right: 10px;
-        font-size: 18px;
-    }
+    font-size: 18px;
 }
+
 
 .chung22 {
     display: flex;
+}
+
+.address-item1 {
+    width: 100%;
+    height: auto;
+    padding-top: 2px;
+}
+
+.address-item1>p:nth-child(1) {
+    padding-right: 10px;
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+.macdinh {
+    color: rgb(255, 55, 55);
+    border: 1px solid rgb(255, 50, 50);
+    width: fit-content;
+    padding: 3px;
+    font-size: 16px;
+}
+
+button.link-btn {
+    background: none;
+    border: none;
+    padding-top: 3px;
+    font-size: 16px;
+    color: #0d6efd;
+    text-decoration: underline;
+    cursor: pointer;
+    width: auto;
+    height: fit-content;
+}
+
+button.link-btn1 {
+    background: none;
+    border: none;
+    padding-top: 3px;
+    font-size: 16px;
+    color: #0d6efd;
+    text-decoration: underline;
+    cursor: pointer;
+    width: auto;
+    height: fit-content;
+    text-decoration: none;
 }

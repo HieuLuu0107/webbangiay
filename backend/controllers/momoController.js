@@ -13,7 +13,7 @@ const createMomoPayment = async (req, res) => {
 
     const orderInfo = "Thanh toán đơn hàng";
 
-    const redirectUrl = "http://localhost:5173/payment-success";
+    const redirectUrl = "http://localhost:3100/payment-success";
 
     const ipnUrl = "http://localhost:5000/api/momo/callback";
 

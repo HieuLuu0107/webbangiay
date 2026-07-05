@@ -57,7 +57,7 @@
 
 .my-orders-page {
     display: flex;
-    gap: 30px;
+
     padding: 40px;
 
     min-height: 100vh;

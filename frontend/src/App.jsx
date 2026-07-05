@@ -13,6 +13,11 @@ import MyOrders from "./pages/MyOrders";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
+import Address from "./pages/Address";
+import Doimk from "./pages/Doimatkhau";
+import TLRT from "./pages/Thietlapriengtu";
+import Xoataikhoan from "./pages/Xoataikhoan";
+import NhapOtp from "./pages/NhapOtp";
 
 import Dashboard from "./pages/admin/Dashboard";
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -44,11 +49,14 @@ function App() {
         <Route path="/search/:keyword" element={<SearchPage />} />
         <Route path="/my-orders" element={<MyOrders />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/user/account/profile" element={<Profile />} />
         <Route path="/notifications" element={<Notifications />} />
-
-        {/* admin */}
-
+        <Route path="/user/account/address" element={<Address />} />
+        <Route path="/user/account/change-password" element={<Doimk />} />
+        <Route path="/user/account/privacy" element={<TLRT />} />
+        <Route path="/user/account/delete" element={<Xoataikhoan />} />
+        <Route path="/otp" element={<NhapOtp />} />
+        */ /* admin
         <Route path="/admin/products" element={<Products />} />
         <Route path="/admin/create-product" element={<CreateProduct />} />
         <Route path="/admin/product/:id/edit" element={<EditProduct />} />

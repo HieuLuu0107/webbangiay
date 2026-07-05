@@ -7,7 +7,8 @@ import { FaRegMoneyBillAlt } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import { LuShoppingCart } from "react-icons/lu";
 import Thanhdaulogin from "../../components/Thanhdaulogin";
-
+import { FiPackage } from "react-icons/fi";
+import { CiFilter } from "react-icons/ci";
 import {
   ResponsiveContainer,
   LineChart,
@@ -22,15 +23,21 @@ import {
 
 function Dashboard() {
   const adminInfo = JSON.parse(localStorage.getItem("adminInfo"));
+
   const [orders, setOrders] = useState([]);
   const [users, setUsers] = useState([]);
-  const [incomeView, setIncomeView] = useState("month");
-
-  const [userView, setUserView] = useState("month");
-
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [bestSellingView, setBestSellingView] = useState("month");
+  //lọc chi tiết
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
+  const [selectedQuarter, setSelectedQuarter] = useState(
+    Math.ceil((new Date().getMonth() + 1) / 3),
+  );
+  const [selectedWeek, setSelectedWeek] = useState("");
+  const [cardView, setCardView] = useState("month");
+
+  const totalProducts = products.length;
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -53,177 +60,97 @@ function Dashboard() {
 
     fetchData();
   }, []);
-
-  const incomeData = (() => {
+  const newUsersData = (() => {
     // Theo năm
-    if (incomeView === "year") {
-      const years = [
-        ...new Set(orders.map((o) => new Date(o.createdAt).getFullYear())),
-      ].sort();
+    if (cardView === "year") {
+      return Array.from({ length: 12 }, (_, i) => ({
+        label: `T${i + 1}`,
+        users: users.filter((u) => {
+          const d = new Date(u.createdAt);
 
-      return years.map((year) => ({
-        label: year,
-        income: orders
-          .filter((o) => {
-            const d = new Date(o.createdAt);
-
-            return d.getFullYear() === year && o.status === "Hoàn thành";
-          })
-          .reduce((sum, o) => sum + o.totalPrice, 0),
+          return d.getFullYear() === selectedYear && d.getMonth() === i;
+        }).length,
       }));
     }
 
     // Theo quý
-    if (incomeView === "quarter") {
-      return [1, 2, 3, 4].map((q) => ({
-        label: `Q${q}`,
-        income: orders
-          .filter((o) => {
-            const d = new Date(o.createdAt);
+    if (cardView === "quarter") {
+      const startMonth = (selectedQuarter - 1) * 3;
 
-            return (
-              Math.ceil((d.getMonth() + 1) / 3) === q &&
-              o.status === "Hoàn thành"
-            );
-          })
-          .reduce((sum, o) => sum + o.totalPrice, 0),
-      }));
-    }
+      return Array.from({ length: 3 }, (_, i) => ({
+        label: `T${startMonth + i + 1}`,
+        users: users.filter((u) => {
+          const d = new Date(u.createdAt);
 
-    // Theo tuần
-    if (incomeView === "week") {
-      const weeks = {};
-
-      orders.forEach((o) => {
-        if (o.status !== "Hoàn thành") return;
-
-        const d = new Date(o.createdAt);
-
-        const firstDay = new Date(d.getFullYear(), 0, 1);
-
-        const week = Math.ceil(
-          ((d - firstDay) / 86400000 + firstDay.getDay() + 1) / 7,
-        );
-
-        weeks[week] = (weeks[week] || 0) + o.totalPrice;
-      });
-
-      return Object.entries(weeks).map(([week, income]) => ({
-        label: `T${week}`,
-        income,
+          return (
+            d.getFullYear() === selectedYear && d.getMonth() === startMonth + i
+          );
+        }).length,
       }));
     }
 
     // Theo tháng
-    return Array.from({ length: 12 }, (_, i) => {
-      const month = i + 1;
+    if (cardView === "month") {
+      const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-      return {
-        label: `T${month}`,
-        income: orders
-          .filter((o) => {
-            const d = new Date(o.createdAt);
-
-            return d.getMonth() + 1 === month && o.status === "Hoàn thành";
-          })
-          .reduce((sum, o) => sum + o.totalPrice, 0),
-      };
-    });
-  })();
-  const newUsersData = (() => {
-    // Theo năm
-    if (userView === "year") {
-      const years = [
-        ...new Set(users.map((u) => new Date(u.createdAt).getFullYear())),
-      ].sort();
-
-      return years.map((year) => ({
-        label: year,
-        users: users.filter((u) => new Date(u.createdAt).getFullYear() === year)
-          .length,
-      }));
-    }
-
-    // Theo quý
-    if (userView === "quarter") {
-      return [1, 2, 3, 4].map((q) => ({
-        label: `Q${q}`,
+      return Array.from({ length: daysInMonth }, (_, i) => ({
+        label: `${i + 1}`,
         users: users.filter((u) => {
           const d = new Date(u.createdAt);
 
-          return Math.ceil((d.getMonth() + 1) / 3) === q;
+          return (
+            d.getFullYear() === selectedYear &&
+            d.getMonth() + 1 === selectedMonth &&
+            d.getDate() === i + 1
+          );
         }).length,
       }));
     }
 
     // Theo tuần
-    if (userView === "week") {
-      const weeks = {};
+    const startOfWeek = new Date(selectedYear, 0, 1 + (selectedWeek - 1) * 7);
 
-      users.forEach((u) => {
-        const d = new Date(u.createdAt);
+    return Array.from({ length: 7 }, (_, i) => {
+      const day = new Date(startOfWeek);
+      day.setDate(day.getDate() + i);
 
-        const firstDay = new Date(d.getFullYear(), 0, 1);
+      return {
+        label: day.toLocaleDateString("vi-VN", {
+          weekday: "short",
+        }),
+        users: users.filter((u) => {
+          const d = new Date(u.createdAt);
 
-        const week = Math.ceil(
-          ((d - firstDay) / 86400000 + firstDay.getDay() + 1) / 7,
-        );
-
-        weeks[week] = (weeks[week] || 0) + 1;
-      });
-
-      return Object.entries(weeks).map(([week, count]) => ({
-        label: `T${week}`,
-        users: count,
-      }));
-    }
-
-    // Theo tháng
-    return Array.from({ length: 12 }, (_, i) => ({
-      label: `T${i + 1}`,
-      users: users.filter((u) => new Date(u.createdAt).getMonth() === i).length,
-    }));
+          return d.toDateString() === day.toDateString();
+        }).length,
+      };
+    });
   })();
-  const isBestSellingMatch = (date) => {
+  // lọc 3 cái trên
+  const isCardMatch = (date) => {
     const d = new Date(date);
-    const now = new Date();
 
-    if (bestSellingView === "year") {
-      return d.getFullYear() === now.getFullYear();
+    if (cardView === "year") return d.getFullYear() === selectedYear;
+    if (cardView === "quarter") {
+      const q = Math.ceil((d.getMonth() + 1) / 3);
+      return d.getFullYear() === selectedYear && q === selectedQuarter;
     }
-
-    if (bestSellingView === "quarter") {
-      const currentQuarter = Math.ceil((now.getMonth() + 1) / 3);
-      const orderQuarter = Math.ceil((d.getMonth() + 1) / 3);
-
+    if (cardView === "month") {
       return (
-        d.getFullYear() === now.getFullYear() && currentQuarter === orderQuarter
+        d.getFullYear() === selectedYear && d.getMonth() + 1 === selectedMonth
       );
     }
-
-    if (bestSellingView === "month") {
-      return (
-        d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
-      );
+    if (cardView === "week") {
+      const startOfWeek = new Date(selectedYear, 0, 1 + (selectedWeek - 1) * 7);
+      const endOfWeek = new Date(startOfWeek);
+      endOfWeek.setDate(startOfWeek.getDate() + 6);
+      return d >= startOfWeek && d <= endOfWeek;
     }
-
-    if (bestSellingView === "week") {
-      const startOfWeek = new Date(now);
-
-      startOfWeek.setDate(now.getDate() - now.getDay());
-
-      startOfWeek.setHours(0, 0, 0, 0);
-
-      return d >= startOfWeek;
-    }
-
     return true;
   };
   const bestSellingProducts = Object.values(
     orders
-      .filter(
-        (o) => o.status === "Hoàn thành" && isBestSellingMatch(o.createdAt),
-      )
+      .filter((o) => o.status === "Hoàn thành" && isCardMatch(o.createdAt))
       .reduce((acc, order) => {
         order.products.forEach((item) => {
           const productInfo = products.find((p) => p._id === item.product);
@@ -258,14 +185,13 @@ function Dashboard() {
 
     return (((current - previous) / previous) * 100).toFixed(1);
   };
+
   const now = new Date();
-
   const currentMonth = now.getMonth();
-  const currentYear = now.getFullYear();
-
+  const currentYear = new Date().getFullYear();
   const previousMonth = currentMonth === 0 ? 11 : currentMonth - 1;
-
   const previousYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+
   const currentMonthUsers = users.filter((u) => {
     const d = new Date(u.createdAt);
 
@@ -320,114 +246,120 @@ function Dashboard() {
     currentMonthRevenue,
     previousMonthRevenue,
   );
+  const availableYears = Array.from(
+    { length: 21 },
+    (_, i) => currentYear - 10 + i,
+  );
+
+  // tính toán 3 ô trên
+  const filteredUsers = users.filter((u) => isCardMatch(u.createdAt)).length;
+  const filteredOrders = orders.filter((o) => isCardMatch(o.createdAt)).length;
+  const filteredRevenue = orders
+    .filter((o) => isCardMatch(o.createdAt) && o.status === "Hoàn thành")
+    .reduce((sum, o) => sum + o.totalPrice, 0);
+  //locbieudo
+  const incomeData = (() => {
+    if (cardView === "year") {
+      return Array.from({ length: 12 }, (_, i) => ({
+        label: `T${i + 1}`,
+        income: orders
+          .filter((o) => {
+            const d = new Date(o.createdAt);
+            return (
+              d.getFullYear() === selectedYear &&
+              d.getMonth() === i &&
+              o.status === "Hoàn thành"
+            );
+          })
+          .reduce((sum, o) => sum + o.totalPrice, 0),
+      }));
+    }
+
+    if (cardView === "quarter") {
+      const startMonth = (selectedQuarter - 1) * 3;
+      return Array.from({ length: 3 }, (_, i) => ({
+        label: `T${startMonth + i + 1}`,
+        income: orders
+          .filter((o) => {
+            const d = new Date(o.createdAt);
+            return (
+              d.getFullYear() === selectedYear &&
+              d.getMonth() === startMonth + i &&
+              o.status === "Hoàn thành"
+            );
+          })
+          .reduce((sum, o) => sum + o.totalPrice, 0),
+      }));
+    }
+
+    if (cardView === "week") {
+      const startOfWeek = new Date(selectedYear, 0, 1 + (selectedWeek - 1) * 7);
+      return Array.from({ length: 7 }, (_, i) => {
+        const day = new Date(startOfWeek);
+        day.setDate(startOfWeek.getDate() + i);
+        return {
+          label: day.toLocaleDateString("vi-VN", { weekday: "short" }),
+          income: orders
+            .filter((o) => {
+              const d = new Date(o.createdAt);
+              return (
+                d.toDateString() === day.toDateString() &&
+                o.status === "Hoàn thành"
+              );
+            })
+            .reduce((sum, o) => sum + o.totalPrice, 0),
+        };
+      });
+    }
+
+    // month
+    return Array.from({ length: 30 }, (_, i) => {
+      const day = new Date(selectedYear, selectedMonth - 1, i + 1);
+      if (day.getMonth() !== selectedMonth - 1) return null;
+      return {
+        label: `${i + 1}`,
+        income: orders
+          .filter((o) => {
+            const d = new Date(o.createdAt);
+            return (
+              d.toDateString() === day.toDateString() &&
+              o.status === "Hoàn thành"
+            );
+          })
+          .reduce((sum, o) => sum + o.totalPrice, 0),
+      };
+    }).filter(Boolean);
+  })();
+  const isCurrentMonth =
+    cardView === "month" &&
+    selectedYear === currentYear &&
+    selectedMonth === currentMonth + 1;
+
+  // hieuung
+  const [activeChart, setActiveChart] = useState(null);
+  //hienloc
+  const [showFilter, setShowFilter] = useState(false);
   return (
     <div className="admin-layout">
       <AdminSidebar />
       <div className="containotochba">
         <Thanhdaulogin user={adminInfo?.user} />
         <div className="admin-content">
-          <h1>Bảng điều khiển</h1>
-
-          <div className="dashboard-cards">
-            <div className="dashboard-card">
-              <div className="hinh1">
-                <FaRegUser />
-              </div>
-
-              <div>
-                <h3>Người dùng mới</h3>
-
-                <h1>{currentMonthUsers}</h1>
-
-                <p
-                  style={{
-                    color: userGrowth >= 0 ? "green" : "red",
-                    fontSize: 24,
-                  }}
-                >
-                  {userGrowth >= 0 ? "▲" : "▼"} {Math.abs(userGrowth)}% (30
-                  ngày)
-                </p>
-              </div>
-            </div>
-
-            <div className="dashboard-card">
-              <div className="hinh1">
-                <LuShoppingCart />
-              </div>
-
-              <div>
-                <h3>Đơn hàng mới</h3>
-
-                <h1>{currentMonthOrders}</h1>
-
-                <p
-                  style={{
-                    color: orderGrowth >= 0 ? "green" : "red",
-                    fontSize: 24,
-                  }}
-                >
-                  {orderGrowth >= 0 ? "▲" : "▼"} {Math.abs(orderGrowth)}%
-                </p>
-              </div>
-            </div>
-
-            <div className="dashboard-card">
-              <div className="hinh1">
-                <FaRegMoneyBillAlt />
-              </div>
-
-              <div>
-                <h3>Tổng doanh thu</h3>
-
-                <h1>{currentMonthRevenue.toLocaleString("vi-VN")} VNĐ</h1>
-
-                <p
-                  style={{
-                    color: revenueGrowth >= 0 ? "green" : "red",
-                    fontSize: 24,
-                  }}
-                >
-                  {revenueGrowth >= 0 ? "▲" : "▼"} {Math.abs(revenueGrowth)}%
-                  thu nhập
-                </p>
-              </div>
+          <div className="tenbangdieukhien">
+            <h1>Bảng điều khiển</h1>
+            <div
+              className="filterloc"
+              onClick={() => setShowFilter(!showFilter)}
+            >
+              <CiFilter />
             </div>
           </div>
-          <br />
-
-          {/* LINE CHART */}
-
-          <div className="chung1">
-            <div className="small-chart-box1">
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "15px",
-                }}
-              >
-                <h2>
-                  Doanh thu theo{" "}
-                  {incomeView === "year"
-                    ? "năm"
-                    : incomeView === "quarter"
-                      ? "quý"
-                      : incomeView === "week"
-                        ? "tuần"
-                        : "tháng"}
-                </h2>
-
+          {showFilter && (
+            <div className="bocloctheocaijdo">
+              <div className="loctheocaijdo">
                 <select
-                  value={incomeView}
-                  onChange={(e) => setIncomeView(e.target.value)}
-                  style={{
-                    padding: "6px 10px",
-                    borderRadius: "6px",
-                    border: "1px solid #ccc",
-                    cursor: "pointer",
-                  }}
+                  value={cardView}
+                  onChange={(e) => setCardView(e.target.value)}
                 >
                   <option value="year">Năm</option>
                   <option value="quarter">Quý</option>
@@ -435,12 +367,182 @@ function Dashboard() {
                   <option value="week">Tuần</option>
                 </select>
               </div>
+              <div className="loctheocaijdo1">
+                {/* Chọn năm — hiện ở tất cả mode */}
+                <div className="loctheocaijdo2">
+                  <div className="ochonnam1">
+                    <select
+                      value={selectedYear}
+                      onChange={(e) => setSelectedYear(Number(e.target.value))}
+                    >
+                      {availableYears.map((y) => (
+                        <option key={y} value={y}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-              <ResponsiveContainer width="100%" height={400}>
-                <BarChart data={incomeData}>
+                  {/* Chọn quý */}
+                  {cardView === "quarter" && (
+                    <div className="ochonquy1">
+                      <select
+                        value={selectedQuarter}
+                        onChange={(e) =>
+                          setSelectedQuarter(Number(e.target.value))
+                        }
+                      >
+                        {[1, 2, 3, 4].map((q) => (
+                          <option key={q} value={q}>
+                            Quý {q}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  {/* Chọn tháng */}
+                  {cardView === "month" && (
+                    <div className="ochonthang1">
+                      <select
+                        value={selectedMonth}
+                        onChange={(e) =>
+                          setSelectedMonth(Number(e.target.value))
+                        }
+                      >
+                        {Array.from({ length: 12 }, (_, i) => (
+                          <option key={i + 1} value={i + 1}>
+                            Tháng {i + 1}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  {/* Chọn tuần */}
+                  {cardView === "week" && (
+                    <div className="ochontuan1">
+                      <select
+                        value={selectedWeek}
+                        onChange={(e) =>
+                          setSelectedWeek(Number(e.target.value))
+                        }
+                      >
+                        {Array.from({ length: 52 }, (_, i) => {
+                          const weekNum = i + 1;
+                          const startOfWeek = new Date(
+                            selectedYear,
+                            0,
+                            1 + i * 7,
+                          );
+                          const endOfWeek = new Date(startOfWeek);
+                          endOfWeek.setDate(startOfWeek.getDate() + 6);
+                          return (
+                            <option key={weekNum} value={weekNum}>
+                              Tuần {weekNum}:{" "}
+                              {startOfWeek.toLocaleDateString("vi-VN")} -{" "}
+                              {endOfWeek.toLocaleDateString("vi-VN")}
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+          <div className="dashboard-cards">
+            <div className="dashboard-card1">
+              <div className="hinh1">
+                <FaRegUser />
+              </div>
+
+              <div>
+                <h3>Người dùng mới</h3>
+
+                <h1>{filteredUsers}</h1>
+
+                {isCurrentMonth && (
+                  <p className={`growth ${revenueGrowth >= 0 ? "up" : "down"}`}>
+                    {userGrowth >= 0 ? "▲" : "▼"} {Math.abs(userGrowth)}% (30
+                    ngày)
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="dashboard-card2">
+              <div className="hinh1">
+                <LuShoppingCart />
+              </div>
+
+              <div>
+                <h3>Đơn hàng mới</h3>
+
+                <h1>{filteredOrders}</h1>
+
+                {isCurrentMonth && (
+                  <p className={`growth ${revenueGrowth >= 0 ? "up" : "down"}`}>
+                    {orderGrowth >= 0 ? "▲" : "▼"} {Math.abs(orderGrowth)}%
+                  </p>
+                )}
+              </div>
+            </div>
+            <div className="dashboard-card4">
+              <div className="hinh1">
+                <FiPackage />
+              </div>
+
+              <div>
+                <h3>Tổng sản phẩm</h3>
+                <h1>{totalProducts}</h1>
+
+                <p style={{ fontSize: 14, opacity: 0.8 }}>
+                  Sản phẩm đang kinh doanh
+                </p>
+              </div>
+            </div>
+            <div className="dashboard-card3">
+              <div className="hinh1">
+                <FaRegMoneyBillAlt />
+              </div>
+
+              <div>
+                <h3>Tổng doanh thu</h3>
+
+                <h1>{filteredRevenue.toLocaleString("vi-VN")}₫</h1>
+
+                {isCurrentMonth && (
+                  <p className={`growth ${revenueGrowth >= 0 ? "up" : "down"}`}>
+                    {revenueGrowth >= 0 ? "▲" : "▼"}
+                    {Math.abs(revenueGrowth)}%
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+          <br />
+
+          {/* LINE CHART */}
+
+          <div
+            className={`chung1 ${
+              activeChart === "users" ? "users-active" : ""
+            }`}
+          >
+            <div
+              className="small-chart-box1 chart-income chart-large"
+              onClick={() => setActiveChart(null)}
+            >
+              <div>
+                <div className="otendoanhthu1">Doanh thu </div>
+              </div>
+              <ResponsiveContainer width="100%" height={400} debounce={250}>
+                <BarChart data={incomeData} barCategoryGap="20%" barGap={4}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="label" />
-                  <YAxis tickFormatter={(v) => `${v / 1000000}tr`} />
+                  <YAxis tickFormatter={(v) => `${v / 1} tr`} />
                   <Tooltip
                     fill="rgba(70,95,255,1)"
                     formatter={(value) => [
@@ -451,12 +553,19 @@ function Dashboard() {
                   <Bar
                     dataKey="income"
                     fill="rgba(70,95,255,1)"
-                    radius={[8, 8, 0, 0]}
+                    radius={[6, 6, 0, 0]}
+                    isAnimationActive={true}
+                    animationDuration={700}
+                    animationEasing="ease-out"
                   />
                 </BarChart>
               </ResponsiveContainer>
             </div>
-            <div className="small-chart-box2">
+            <div
+              className="small-chart-box2 chart-users chart-small"
+              onClick={() => setActiveChart("users")}
+            >
+              <div className="otendoanhthu2">Người dùng mới</div>
               <div
                 style={{
                   display: "flex",
@@ -464,75 +573,32 @@ function Dashboard() {
                   alignItems: "center",
                   marginBottom: "15px",
                 }}
-              >
-                <h2>
-                  Người dùng theo{" "}
-                  {userView === "year"
-                    ? "năm"
-                    : userView === "quarter"
-                      ? "quý"
-                      : userView === "week"
-                        ? "tuần"
-                        : "tháng"}
-                </h2>
-
-                <select
-                  value={userView}
-                  onChange={(e) => setUserView(e.target.value)}
-                  style={{
-                    padding: "6px 10px",
-                    borderRadius: "6px",
-                    border: "1px solid #ccc",
-                    cursor: "pointer",
-                  }}
-                >
-                  <option value="year">Năm</option>
-                  <option value="quarter">Quý</option>
-                  <option value="month">Tháng</option>
-                  <option value="week">Tuần</option>
-                </select>
-              </div>
-
-              <ResponsiveContainer width="100%" height={400}>
+              ></div>
+              <ResponsiveContainer width="100%" height={400} debounce={200}>
                 <LineChart data={newUsersData}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="label" />
                   <YAxis />
-                  <Tooltip />
+                  <Tooltip
+                    animationDuration={200}
+                    cursor={{ stroke: "#ccc", strokeWidth: 1 }}
+                  />
                   <Line
                     type="monotone"
                     dataKey="users"
-                    name="Người dùng"
-                    stroke="rgba(70,95,255,1)"
+                    stroke="#465FFF"
                     strokeWidth={3}
+                    dot={false}
+                    isAnimationActive={true}
+                    animationDuration={600}
+                    animationEasing="ease-out"
                   />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
           <div className="best-selling-list">
-            <div className="abc2">
-              <h2>
-                Danh sách sản phẩm bán chạy theo{" "}
-                {bestSellingView === "year"
-                  ? "năm"
-                  : bestSellingView === "quarter"
-                    ? "quý"
-                    : bestSellingView === "week"
-                      ? "tuần"
-                      : "tháng"}
-              </h2>
-
-              <select
-                value={bestSellingView}
-                onChange={(e) => setBestSellingView(e.target.value)}
-              >
-                <option value="year">Hàng năm</option>
-                <option value="quarter">Hàng quý</option>
-                <option value="month">Hàng tháng</option>
-                <option value="week">Hàng tuần</option>
-              </select>
-            </div>
+            <div className="otendoanhthu1">Sản phẩm bán chạy</div>
             <table className="best-selling-table">
               <thead>
                 <tr>
@@ -562,10 +628,8 @@ function Dashboard() {
                     <td>{product.name}</td>
 
                     <td>
-                      <td>
-                        {categories.find((c) => c.slug === product.category)
-                          ?.name || product.category}
-                      </td>
+                      {categories.find((c) => c.slug === product.category)
+                        ?.name || product.category}
                     </td>
 
                     <td>{product.brand}</td>
@@ -579,7 +643,7 @@ function Dashboard() {
             </table>
           </div>
           <div className="best-selling-list">
-            <h2>Lịch sử bán hàng gần đây</h2>
+            <div className="otendoanhthu1">Lịch sử bán hàng gần đây</div>
             <div className="abc2">
               <table className="best-selling-table">
                 <thead>

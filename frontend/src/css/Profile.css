@@ -1,8 +1,9 @@
 .profile-page {
-    max-width: 1200px;
+    max-width: 900px;
     border-top: 1px solid rgb(226, 226, 226);
     display: flex;
     gap: 30px;
+
 }
 
 .profile-sidebar {
@@ -38,12 +39,14 @@
     display: flex;
     align-items: center;
     margin-bottom: 20px;
+    font-size: 16px;
 }
 
 .form-group>input {
     width: 60%;
     margin-left: auto;
     height: 35px;
+    font-size: 16px;
 }
 
 .gender-group {
@@ -62,10 +65,15 @@
     border-radius: 5px;
 }
 
-.my-orders-page {
-    max-width: 1600px;
-    margin: 0 auto;
+.tieude1 {
+    padding-top: 10px;
+    font-size: 18px;
+}
 
+.my-orders-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    background-color: #F5F5F5;
 }
 
 .address-picker {
@@ -286,12 +294,90 @@
 }
 
 .account-sidebar {
+    padding: 0px;
+    background-color: #F5F5F5;
+
     ul {
         li {
+            padding: 7px 0px 7px 0px;
+
             a {
                 text-decoration: none;
-                color: black;
+
             }
         }
     }
+}
+
+.fullcontainer {
+    background-color: #F5F5F5;
+}
+
+.account-menu {
+    list-style: none;
+}
+
+.account-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 7px;
+
+}
+
+.account-title .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account-title:hover {
+    color: #ee4d2d;
+}
+
+.submenu {
+    margin-left: 28px;
+
+}
+
+.submenu li {
+    list-style: none;
+
+}
+
+.submenu a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+}
+
+.submenu a:hover {
+    color: #ee4d2d;
+}
+
+.active-sub a {
+    color: #ee4d2d;
+    font-weight: 600;
+}
+
+.chung222 {
+    background-color: #ffffff;
+    height: 600px;
+    width: 100%;
+}
+
+.thanhtrenhoso {
+    width: 100%;
+    height: 80px;
+    padding: 20px;
+}
+
+.thanhtrenhoso>p:nth-child(1) {
+    font-size: 20px;
+    padding-bottom: 3px;
+}
+
+.thanhtrenhoso>p:nth-child(2) {
+    color: #000000A8;
 }

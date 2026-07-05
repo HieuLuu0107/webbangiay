@@ -86,9 +86,7 @@ const loginUser = async (req, res) => {
 
     res.json({
       message: "Login Success",
-
       token,
-
       user: {
         _id: user._id,
         firstName: user.firstName,
@@ -96,6 +94,8 @@ const loginUser = async (req, res) => {
         email: user.email,
         phone: user.phone,
         role: user.role,
+        address: user.address,
+        avatar: user.avatar,
       },
     });
   } catch (error) {

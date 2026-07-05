@@ -35,6 +35,10 @@ function PaymentSuccess() {
         navigate("/success");
       } catch (error) {
         console.log("Lỗi tạo đơn:", error);
+
+        console.log(error);
+        console.log(error.response);
+        console.log(error.response?.data);
       }
     };
 

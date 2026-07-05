@@ -3,15 +3,13 @@ import "../css/MyOrders.css";
 import axios from "axios";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { FaRegUser } from "react-icons/fa";
-import { CiBellOn } from "react-icons/ci";
-import { LuClipboardList } from "react-icons/lu";
-import { Link, useLocation } from "react-router-dom";
+
+import Thanhtrai1 from "../components/Thanhtraitaikhoan";
 function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [filter, setFilter] = useState("Tất cả");
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  const location = useLocation();
+
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -140,42 +138,7 @@ function MyOrders() {
       <div className="my-orders-page">
         {/* SIDEBAR */}
 
-        <div className="account-sidebar">
-          <h3>Tài khoản</h3>
-
-          <ul>
-            <li
-              className={location.pathname === "/profile" ? "active-menu" : ""}
-            >
-              <Link to="/profile">
-                <FaRegUser />
-                Tài khoản của tôi
-              </Link>
-            </li>
-
-            <li
-              className={
-                location.pathname === "/notifications" ? "active-menu" : ""
-              }
-            >
-              <Link to="/notifications">
-                <CiBellOn />
-                Thông báo
-              </Link>
-            </li>
-
-            <li
-              className={
-                location.pathname === "/my-orders" ? "active-menu" : ""
-              }
-            >
-              <Link to="/my-orders">
-                <LuClipboardList />
-                Đơn mua
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <Thanhtrai1 />
 
         {/* CONTENT */}
 

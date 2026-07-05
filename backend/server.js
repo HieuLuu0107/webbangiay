@@ -24,6 +24,7 @@ const colorRoutes = require("./routes/colorRoutes");
 const momoRoutes = require("./routes/momoRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const manufacturerRoutes = require("./routes/manufacturerRoutes");
+const otpRoutes = require("./routes/otpRoutes");
 
 app.use("/api/test", testRoutes);
 app.use("/api/auth", authRoutes);
@@ -38,6 +39,7 @@ app.use("/api/colors", colorRoutes);
 app.use("/api/momo", momoRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/manufacturers", manufacturerRoutes);
+app.use("/api/otp", otpRoutes);
 /* CONNECT MONGODB */
 mongoose
   .connect(process.env.MONGO_URI)
